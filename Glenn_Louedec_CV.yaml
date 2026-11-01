@@ -20,7 +20,7 @@ cv:
       - company: BHJ Soft Corporation
         position: Fullstack Software Engineer
         date:
-        start_date: 2025-04
+        start_date: 2025
         end_date:
         location: Ebina, JP
         summary:
@@ -37,8 +37,8 @@ cv:
       - company: Nalyze
         position: Intern
         date:
-        start_date: 2022-06
-        end_date: 2022-08
+        start_date: 2022
+        end_date: 2022
         location: Nantes, France
         summary:
         highlights:
@@ -48,8 +48,8 @@ cv:
         area: Computer Engineering
         degree: MS
         date:
-        start_date: 2022-09
-        end_date: 2024-09
+        start_date: 2022
+        end_date: 2024
         location: Yokohama, JP
         summary: Master of Science in Engineering
         highlights:
@@ -59,8 +59,8 @@ cv:
         area: Engineering
         degree: MS
         date:
-        start_date: 2020-09
-        end_date: 2024-09
+        start_date: 2020
+        end_date: 2024
         location: Marseille, France
         summary: Engineering Diploma (Master equivalent)
         highlights:
@@ -147,12 +147,11 @@ design:
   #   line_thickness: 0.5pt
   #   space_above: 0.5cm
   #   space_below: 0.3cm
-  # sections:
+  sections:
   #   allow_page_break: true
   #   space_between_regular_entries: 1.2em
   #   space_between_text_based_entries: 0.3em
-  #   show_time_spans_in:
-  #     - experience
+    show_time_spans_in: []
   # entries:
   #   date_and_location_width: 4.15cm
   #   side_space: 0.2cm
@@ -244,7 +243,7 @@ locale:
   #   - November
   #   - December
 settings:
-  current_date: '2026-10-08'
+  current_date: '2026-11-01'
   render_command:
     design:
     locale:
