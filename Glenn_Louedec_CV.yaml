@@ -27,10 +27,7 @@ cv:
         highlights:
           - Order system
             - Used Flask, FastAPI, React and before Jinja + Alpine.js to build a robust order management app. Customers place orders on multiple marketplaces. The system gets them. Then they are processed by the shipping team and using the Shipping system we generate a label and keep track of the shipment while updating its status on the marketplace.
-            - Integrated and maintained external marketplaces (Shopify, eBay)
-              - Got orders, updated the shipping status when shipped with webhooks and cron jobs.
-              - Uploaded and updated millions of products sold on the marketplace to be synced with our system using the marketplaces APIs and batch processing, speeding the process up using async concurrent calls.
-              - Allowed users to register and manage their marketplace orders by installing our application.
+            - Integrated and maintained external marketplaces (Shopify, eBay) — got orders, updated the shipping status when shipped with webhooks and cron jobs; uploaded and updated millions of products sold on the marketplace to be synced with our system using the marketplaces APIs and batch processing, speeding the process up using async concurrent calls; allowed users to register and manage their marketplace orders by installing our application.
             - Implemented workers for jobs that take more than 30s (Heroku timeout)
             - Optimized SQL queries on tables with over one million entries to run within 5 seconds by restructuring and normalizing PostgreSQL schemas to eliminate redundant data, separate product metadata and improve relational modeling, normalizing text-based relationships using foreign keys (e.g. product brand name) or by adding some index on specific columns or multiple columns for some special queries.
           - Shipping system (microservice of the Order system)
@@ -44,9 +41,7 @@ cv:
             - Used updated_at timestamps to only update and query what is needed when the ETL runs.
             - Used pg_dump and loaded the file on first update to speed up the process.
           - Infrastructure (deploying both the Shipping microservice and the ETL service)
-            - Built Terraform IaC from scratch to deploy and manage the microservices on EC2. Minimized costs as much as possible.
-              - Used cloud init and systemctl to run with docker a FastAPI app, a Redis and a scheduled ETL service.
-              - Used some custom scripts to be run with AWS System Manager Run Command to allow automatic rolling update from CI/CD.
+            - Built Terraform IaC from scratch to deploy and manage the microservices on EC2. Minimized costs as much as possible — used cloud init and systemctl to run with docker a FastAPI app, a Redis and a scheduled ETL service; used some custom scripts to be run with AWS System Manager Run Command to allow automatic rolling update from CI/CD.
             - Made some strict IAM policies, starting with the minimum required and adding policies as needed only.
             - Set up strict access and networking rules to avoid having the database on public access or leaking some EC2 ssh keys. Replaced it with an SSM access only.
       - company: Nalyze
