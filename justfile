@@ -5,6 +5,9 @@ update-date:
 build: update-date
 	uv run rendercv render Glenn_Louedec_CV.yaml -pdf glenn_louedec.pdf
 
+build-all: update-date
+  uv run rendercv render Glenn_Louedec_CV.yaml -o rendercv_output
+
 watch: update-date
 	uv run rendercv render Glenn_Louedec_CV.yaml --watch
 
