@@ -258,7 +258,7 @@ locale:
   #   - November
   #   - December
 settings:
-  current_date: '2026-11-01'
+  current_date: '2026-11-26'
   render_command:
     design:
     locale:

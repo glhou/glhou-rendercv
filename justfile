@@ -1,4 +1,3 @@
-.PHONY: build watch
 
 update-date:
 	sed -i "s/^\(\s*current_date:\s*\).*/\1'$$(date +%Y-%m-%d)'/" Glenn_Louedec_CV.yaml
