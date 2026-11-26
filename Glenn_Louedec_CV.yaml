@@ -41,7 +41,7 @@ cv:
             - Used updated_at timestamps to only update and query what is needed when the ETL runs. 
             - Used pg_dump and loaded the file on first update to speed up the process.'
           - '**Infrastructure (deploying both the Shipping microservice and the ETL service):** 
-            - Built Terraform IaC from scratch to deploy and manage the microservices on EC2. Minimized costs as much as possible. Used cloud init and systemctl to run with docker a FastAPI app, a Redis and a scheduled ETL service. used some custom scripts to be run with AWS System Manager Run Command to allow automatic rolling update from CI/CD. 
+            - Built Terraform IaC from scratch to deploy and manage the microservices on EC2. Minimized costs as much as possible. Used cloud init and systemctl to run with docker a FastAPI app, a Redis and a scheduled ETL service. Used some custom scripts to be run with AWS System Manager Run Command to allow automatic rolling update from CI/CD. 
             - Made some strict IAM policies, starting with the minimum required and adding policies as needed only. 
             - Set up strict access and networking rules to avoid having the database on public access or leaking some EC2 ssh keys. Replaced it with an SSM access only.'
       - company: Nalyze
