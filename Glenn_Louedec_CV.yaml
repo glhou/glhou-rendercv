@@ -25,26 +25,26 @@ cv:
         location: Ebina, JP
         summary:
         highlights:
-          - Order system:
+          - Order system
             - Used Flask, FastAPI, React and before Jinja + Alpine.js to build a robust order management app. Customers place orders on multiple marketplaces. The system gets them. Then they are processed by the shipping team and using the Shipping system we generate a label and keep track of the shipment while updating its status on the marketplace.
-            - Integrated and maintained external marketplaces (Shopify, eBay):
+            - Integrated and maintained external marketplaces (Shopify, eBay)
               - Got orders, updated the shipping status when shipped with webhooks and cron jobs.
               - Uploaded and updated millions of products sold on the marketplace to be synced with our system using the marketplaces APIs and batch processing, speeding the process up using async concurrent calls.
               - Allowed users to register and manage their marketplace orders by installing our application.
             - Implemented workers for jobs that take more than 30s (Heroku timeout)
             - Optimized SQL queries on tables with over one million entries to run within 5 seconds by restructuring and normalizing PostgreSQL schemas to eliminate redundant data, separate product metadata and improve relational modeling, normalizing text-based relationships using foreign keys (e.g. product brand name) or by adding some index on specific columns or multiple columns for some special queries.
-          - Shipping system (microservice of the Order system):
+          - Shipping system (microservice of the Order system)
             - Called multiple shipping APIs (DHL, UPS, Japan Post, FedEx, Sagawa, Yamato) from a dedicated microservice
             - Retrieved shipping fees in under 10 seconds (timeout imposed by Shopify for carrier service calls).
             - Implemented error handling for concurrent requests (asyncio and httpx)
             - Used semaphore-based concurrency limiting for resource impact.
             - Returned partial responses when the overall execution deadline is reached
-          - ETL (connecting the Order system and Shipping system databases):
+          - ETL (connecting the Order system and Shipping system databases)
             - Streamed and synced millions of rows between databases with a custom ETL pipeline. After an Out of Memory crash on the EC2, optimized the ETL memory usage with Postgres foreign tables on the RDS pointing to a PgBouncer on the EC2 forwarding connections one-way to the external database. Now uses less than 50MB of memory at runtime.
             - Used updated_at timestamps to only update and query what is needed when the ETL runs.
             - Used pg_dump and loaded the file on first update to speed up the process.
-          - Infrastructure (deploying both the Shipping microservice and the ETL service):
-            - Built Terraform IaC from scratch to deploy and manage the microservices on EC2. Minimized costs as much as possible. :
+          - Infrastructure (deploying both the Shipping microservice and the ETL service)
+            - Built Terraform IaC from scratch to deploy and manage the microservices on EC2. Minimized costs as much as possible.
               - Used cloud init and systemctl to run with docker a FastAPI app, a Redis and a scheduled ETL service.
               - Used some custom scripts to be run with AWS System Manager Run Command to allow automatic rolling update from CI/CD.
             - Made some strict IAM policies, starting with the minimum required and adding policies as needed only.
