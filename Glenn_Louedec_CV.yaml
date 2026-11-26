@@ -26,28 +26,28 @@ cv:
         summary:
         highlights:
           - Shipping system:
-            - Built a microservice to call mutliple shipping APIs (DHL, UPS, Japan Post, Fedex, Sagawa, Yamato)
-            - Geting shipping fees under 10 seconds (timeout imposted by Shopify for carrier service calls).
+            - Built a microservice to call multiple shipping APIs (DHL, UPS, Japan Post, Fedex, Sagawa, Yamato)
+            - Getting shipping fees under 10 seconds (timeout imposed by Shopify for carrier service calls).
             - Implement error handling for concurrent requests. (asyncio and httpx)
-            - Using semaphore-based concurrency limiting for ressource impact.
+            - Using semaphore-based concurrency limiting for resource impact.
             - Partial responses when the overall execution deadline is reached
-            - Built Terraform IaC from scratch to deploy and manage microservice on EC2. Tried to reduce the costs at maximum. :
+            - Built Terraform IaC from scratch to deploy and manage microservice on EC2. Minimized costs as much as possible. :
               - Used cloud init and systemctl to run with docker a fastAPI app, a redis and a scheduled ETL service.
               - Used some custom scripts to be run with AWS System Manager Run Command to allow automatic rolling update from CI/CD.
               - ETL:
-                - Streamed data from database to database with a custom ETL pipelines to copy millions of rows and sync them. After having the EC2 crash with Out of memory error, I optimized the ETL memory usage using postgres foreign table in the RDS pointing to a pg_bouncer in the EC2 forwarding the connection to the external database allowing one way only. The process is now using less than 50mb at runtime.
+                - Streamed data from database to database with a custom ETL pipelines to copy millions of rows and sync them. After having the EC2 crash with Out of memory error, I optimized the ETL memory usage using postgres foreign table in the RDS pointing to a PgBouncer in the EC2 forwarding the connection to the external database allowing one way only. The process is now using less than 50mb at runtime.
                 - Used updated_at timestamp to only update and query what is needed when the ETL run.
                 - Used pg_dump and loaded the file on first update to speed up the process.
               - Made some strict IAM policies, starting with the minimum required and adding policies as needed only.
-              - Setup some strict access and networking rules to avoid having the database on public access or leaking some ec2 ssh keys. Replaced it with an SSM access only.
+              - Set up strict access and networking rules to avoid having the database on public access or leaking some ec2 ssh keys. Replaced it with an SSM access only.
           - Order system:
-            - Used Flask, FastAPI, React and before Jinja + Alpine.js to build a robust order management app. Customer are placing order on multiple marketplace. The system gets them. Then they are processed by the shipping team and using the Shipping system we generate a label and keep track of the shipment while updating it's status on the marketplace.
+            - Used Flask, FastAPI, React and before Jinja + Alpine.js to build a robust order management app. Customer are placing order on multiple marketplace. The system gets them. Then they are processed by the shipping team and using the Shipping system we generate a label and keep track of the shipment while updating its status on the marketplace.
             - Integrated and maintained external marketplaces (Shopify, eBay):
               - Getting order, updating the shipping status when shipped with webhook and cron jobs.
-              - Uploading and updating millions of products sold on the marketplace to by synced with our system using the marketplaces APIs and batch processing speeding the process using async concurrent calls.
+              - Uploading and updating millions of products sold on the marketplace to be synced with our system using the marketplaces APIs and batch processing speeding the process using async concurrent calls.
               - Allow user to register and manage their marketplace's orders by installing our application.
             - Implemented worker for jobs that takes more than 30s (Heroku timeout)
-            - Optimized sql queries on tables with over one million entrees to run within 5 seconds by restructuring and normalizing PostgreSQL schemas to eliminate redundant data, separate product metadata and improve relational modeling, normalizing text-based relationships using foreign keys (e.g. product brand name) or by adding some index on specific columns or multiple columns for some special queries.
+            - Optimized SQL queries on tables with over one million entries to run within 5 seconds by restructuring and normalizing PostgreSQL schemas to eliminate redundant data, separate product metadata and improve relational modeling, normalizing text-based relationships using foreign keys (e.g. product brand name) or by adding some index on specific columns or multiple columns for some special queries.
       - company: Nalyze
         position: Intern
         date:
@@ -69,7 +69,7 @@ cv:
         highlights:
           - Double degree at Keio University
           - Master thesis on a taxi carpooling system designed to reduce the number of vehicles in cities. Successfully demonstrated a 30% reduction in vehicle usage through the implementation of my proposed method.
-      - institution: École Centrale Méditerrannée
+      - institution: École Centrale Méditerranée
         area: Engineering
         degree: MS
         date:
@@ -79,7 +79,7 @@ cv:
         summary: Engineering Diploma (Master equivalent)
         highlights:
           - 'Activities and societies: GInfo (IT club), MDV (Sailing club)'
-          - General engineering & managment with specialization in computer sciences.
+          - General engineering & management with specialization in computer sciences.
           - 'Chosen curriculum: MIE (Devweb, Database), C++ object oriented programming, Front-end web development,AI and Games.'
     skills:
       - label: Languages
