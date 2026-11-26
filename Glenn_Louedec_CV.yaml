@@ -15,7 +15,7 @@ cv:
   custom_connections:
   sections:
     summary:
-      - Software engineer based in Tokyo with experience in Python/Flask/FastAPI backend development, API integrations, and production systems. Currently expanding expertise in DevOps, cloud infrastructure, automation, and scalable backend solutions. Like good and readable code and am currently learning Golang. Holds a Master’s in Engineering from Keio University and Centrale Marseille.
+      - Software engineer based in Kawasaki with experience in Python/Flask/FastAPI backend development, API integrations, and production systems. Currently expanding expertise in DevOps, cloud infrastructure, automation, and scalable backend solutions. Like good and readable code, and am now learning Golang. Holds a Master’s in Engineering from Keio University and Centrale Marseille.
     experience:
       - company: BHJ Soft Corporation
         position: Fullstack Software Engineer
@@ -31,21 +31,21 @@ cv:
             - Implemented error handling for concurrent requests (asyncio and httpx)
             - Used semaphore-based concurrency limiting for resource impact.
             - Returned partial responses when the overall execution deadline is reached
-            - Built Terraform IaC from scratch to deploy and manage a microservice on EC2. Minimized costs as much as possible. :
+            - Built Terraform IaC from scratch to deploy and manage one microservice on EC2. Minimized costs as much as possible. :
               - Used cloud init and systemctl to run with docker a fastAPI app, a redis and a scheduled ETL service.
               - Used some custom scripts to be run with AWS System Manager Run Command to allow automatic rolling update from CI/CD.
               - ETL:
-                - Streamed data from database to database with a custom ETL pipelines to copy millions of rows and sync them. After having the EC2 crash with Out of memory error, I optimized the ETL memory usage using postgres foreign table in the RDS pointing to a PgBouncer in the EC2 forwarding the connection to the external database allowing one way only. The process is now using less than 50mb at runtime.
+                - Streamed and synced millions of rows between databases with a custom ETL pipeline. After an Out of Memory crash on the EC2, optimized the ETL memory usage with Postgres foreign tables on the RDS pointing to a PgBouncer on the EC2 forwarding connections one-way to the external database. Now uses less than 50MB of memory at runtime.
                 - Used updated_at timestamp to only update and query what is needed when the ETL run.
                 - Used pg_dump and loaded the file on first update to speed up the process.
               - Made some strict IAM policies, starting with the minimum required and adding policies as needed only.
               - Set up strict access and networking rules to avoid having the database on public access or leaking some ec2 ssh keys. Replaced it with an SSM access only.
           - Order system:
-            - Used Flask, FastAPI, React and before Jinja + Alpine.js to build a robust order management app. Customer are placing order on multiple marketplace. The system gets them. Then they are processed by the shipping team and using the Shipping system we generate a label and keep track of the shipment while updating its status on the marketplace.
+            - Used Flask, FastAPI, React and before Jinja + Alpine.js to build a robust order management app. Customers place orders on multiple marketplaces. The system gets them. Then they are processed by the shipping team and using the Shipping system we generate a label and keep track of the shipment while updating its status on the marketplace.
             - Integrated and maintained external marketplaces (Shopify, eBay):
               - Got orders, updated the shipping status when shipped with webhooks and cron jobs.
               - Uploaded and updated millions of products sold on the marketplace to be synced with our system using the marketplaces APIs and batch processing, speeding the process up using async concurrent calls.
-              - Allowed users to register and manage their marketplace's orders by installing our application.
+              - Allowed users to register and manage their marketplace orders by installing our application.
             - Implemented workers for jobs that take more than 30s (Heroku timeout)
             - Optimized SQL queries on tables with over one million entries to run within 5 seconds by restructuring and normalizing PostgreSQL schemas to eliminate redundant data, separate product metadata and improve relational modeling, normalizing text-based relationships using foreign keys (e.g. product brand name) or by adding some index on specific columns or multiple columns for some special queries.
       - company: Nalyze
@@ -89,9 +89,9 @@ cv:
       - label: Infrastructure
         details: Docker, AWS, Terraform, GitHub Actions
       - label: Spoken Languages
-        details: English (TOEIC 970), Japanese (JLPT N3), French (Natif)
+        details: English (TOEIC 970), Japanese (JLPT N3), French (Native)
       - label: Soft Skills
-        details: Design and planning features, Agile workflow
+        details: Feature design and planning, Agile workflow
 design:
   theme: classic
   # page:
