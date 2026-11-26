@@ -15,7 +15,7 @@ cv:
   custom_connections:
   sections:
     summary:
-      - Software engineer based in Tokyo with experience in Python/Flask/FastAPI backend development, API integrations, and production systems. Currently expanding expertise in DevOps, cloud infrastructure, automation, and scalable backend solutions. I like good and readable code and I am currently learning Golang. Holds a Master’s in Engineering from Keio University and Centrale Marseille.
+      - Software engineer based in Tokyo with experience in Python/Flask/FastAPI backend development, API integrations, and production systems. Currently expanding expertise in DevOps, cloud infrastructure, automation, and scalable backend solutions. Like good and readable code and am currently learning Golang. Holds a Master’s in Engineering from Keio University and Centrale Marseille.
     experience:
       - company: BHJ Soft Corporation
         position: Fullstack Software Engineer
@@ -27,11 +27,11 @@ cv:
         highlights:
           - Shipping system:
             - Built a microservice to call multiple shipping APIs (DHL, UPS, Japan Post, Fedex, Sagawa, Yamato)
-            - Getting shipping fees under 10 seconds (timeout imposed by Shopify for carrier service calls).
-            - Implement error handling for concurrent requests. (asyncio and httpx)
-            - Using semaphore-based concurrency limiting for resource impact.
-            - Partial responses when the overall execution deadline is reached
-            - Built Terraform IaC from scratch to deploy and manage microservice on EC2. Minimized costs as much as possible. :
+            - Retrieved shipping fees in under 10 seconds (timeout imposed by Shopify for carrier service calls).
+            - Implemented error handling for concurrent requests (asyncio and httpx)
+            - Used semaphore-based concurrency limiting for resource impact.
+            - Returned partial responses when the overall execution deadline is reached
+            - Built Terraform IaC from scratch to deploy and manage a microservice on EC2. Minimized costs as much as possible. :
               - Used cloud init and systemctl to run with docker a fastAPI app, a redis and a scheduled ETL service.
               - Used some custom scripts to be run with AWS System Manager Run Command to allow automatic rolling update from CI/CD.
               - ETL:
@@ -43,10 +43,10 @@ cv:
           - Order system:
             - Used Flask, FastAPI, React and before Jinja + Alpine.js to build a robust order management app. Customer are placing order on multiple marketplace. The system gets them. Then they are processed by the shipping team and using the Shipping system we generate a label and keep track of the shipment while updating its status on the marketplace.
             - Integrated and maintained external marketplaces (Shopify, eBay):
-              - Getting order, updating the shipping status when shipped with webhook and cron jobs.
-              - Uploading and updating millions of products sold on the marketplace to be synced with our system using the marketplaces APIs and batch processing speeding the process using async concurrent calls.
-              - Allow user to register and manage their marketplace's orders by installing our application.
-            - Implemented worker for jobs that takes more than 30s (Heroku timeout)
+              - Got orders, updated the shipping status when shipped with webhooks and cron jobs.
+              - Uploaded and updated millions of products sold on the marketplace to be synced with our system using the marketplaces APIs and batch processing, speeding the process up using async concurrent calls.
+              - Allowed users to register and manage their marketplace's orders by installing our application.
+            - Implemented workers for jobs that take more than 30s (Heroku timeout)
             - Optimized SQL queries on tables with over one million entries to run within 5 seconds by restructuring and normalizing PostgreSQL schemas to eliminate redundant data, separate product metadata and improve relational modeling, normalizing text-based relationships using foreign keys (e.g. product brand name) or by adding some index on specific columns or multiple columns for some special queries.
       - company: Nalyze
         position: Intern
